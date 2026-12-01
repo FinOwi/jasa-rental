@@ -1,0 +1,175 @@
+/* ==========================================================================
+   Jasa Rental — Sistem Desain V6 Clean White & Blue (Zero Gradient, Zero Emoji)
+   Sumber kebenaran tunggal palet & permukaan untuk seluruh halaman website.
+   ========================================================================== */
+
+:root {
+  --bg: #F5F7FA !important;
+  --card: #FFFFFF !important;
+  --surface: #FFFFFF !important;
+  --line: #E6ECF2 !important;
+  --line-strong: #D5DFE9 !important;
+
+  --ink: #111827 !important;
+  --ink2: #475569 !important;
+  --mut: #64748B !important;
+
+  /* Biru V6 Clean — menggantikan hijau tua lama secara menyeluruh */
+  --blue: #1254B3 !important;
+  --blue-d: #0D4291 !important;
+  --blue-soft: #EDF4FF !important;
+  --blue-line: #D4E4FF !important;
+
+  --green: #1254B3 !important;
+  --green-d: #0D4291 !important;
+  --green-soft: #EDF4FF !important;
+
+  --or: #1254B3 !important;
+  --or-d: #0D4291 !important;
+  --or-soft: #EDF4FF !important;
+
+  --gold: #1254B3 !important;
+  --gold-soft: #EDF4FF !important;
+  --amber: #0D4291 !important;
+  --amber-bg: #EDF4FF !important;
+  --amber-soft: #EDF4FF !important;
+  --amber-line: #D4E4FF !important;
+  --red: #1E293B !important;
+  --red-soft: #F1F5F9 !important;
+
+  --sh: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+  --sh-lg: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Permukaan datar tanpa gradien CSS (foto hero tetap tampil utuh) */
+.hero::before,
+.hero-in,
+.searchstrip,
+.cover::after,
+.phempty,
+.fund {
+  background-image: none !important;
+}
+
+/* Hero Landing (foto tetap utuh, scrim datar solid tanpa gradien) */
+section.hero {
+  background-color: #142238 !important;
+}
+.hero::before {
+  background: rgba(15, 29, 48, 0.58) !important;
+}
+.hero h1 em {
+  color: #BFDBFE !important;
+}
+
+/* Hero Marketplace & Kartu Sorotan */
+.hero-in {
+  background-color: #FFFFFF !important;
+  border: 1px solid var(--line) !important;
+}
+.kick,
+.trust,
+.member,
+.hero-trust {
+  border-color: var(--blue-line) !important;
+}
+
+/* Strip Pencarian & Topbar Halaman Toko */
+.topbar {
+  background: #FFFFFF !important;
+  color: var(--ink) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+.topbar span {
+  color: var(--mut) !important;
+}
+.topbar .tag {
+  background: var(--blue-soft) !important;
+  color: var(--blue) !important;
+}
+.searchstrip {
+  background: var(--blue) !important;
+}
+.cover {
+  background-color: var(--blue-soft) !important;
+}
+.cover::after {
+  background: rgba(15, 29, 48, 0.36) !important;
+}
+
+/* Kartu & Placeholder Produk */
+.pcard,
+.sum,
+.task,
+.order,
+.catbox,
+.card,
+.gatecard,
+.search-card,
+.datebar,
+.info {
+  background: #FFFFFF !important;
+  border-color: var(--line) !important;
+}
+.pcard .ph {
+  background: #EEF2F7 !important;
+}
+.phempty {
+  background: var(--blue-soft) !important;
+  color: var(--blue) !important;
+}
+.pcard .price,
+.price,
+.rate .star {
+  color: var(--blue) !important;
+}
+
+/* Kategori Lingkaran & Toggle Segmented */
+.cat .cic {
+  background: var(--blue-soft) !important;
+  border-color: var(--blue-line) !important;
+  color: var(--blue) !important;
+}
+.cat.on .cic {
+  background: var(--blue) !important;
+  border-color: var(--blue) !important;
+  color: #FFFFFF !important;
+}
+.toggle {
+  background: #E9EFF6 !important;
+}
+.toggle button.on {
+  background: var(--blue) !important;
+  color: #FFFFFF !important;
+}
+
+/* Dashboard Dana Rekber Highlight */
+.fund {
+  background: var(--blue-soft) !important;
+  border: 1px solid var(--blue-line) !important;
+}
+.chip.on,
+.gbtn,
+.iconbtn .n {
+  background: var(--blue) !important;
+  border-color: var(--blue) !important;
+  color: #FFFFFF !important;
+}
+.btn-book,
+.btn-hero,
+.btn-cari,
+.btn.green,
+.submit,
+.obtn {
+  background: var(--blue) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+.btn-book:hover,
+.btn-hero:hover,
+.btn-cari:hover,
+.btn.green:hover,
+.submit:hover,
+.obtn:hover {
+  background: var(--blue-d) !important;
+}
