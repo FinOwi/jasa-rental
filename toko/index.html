@@ -383,6 +383,18 @@ const rp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
 function escHtml(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 }
+function safeImg(u) {
+  const t = String(u == null ? '' : u).trim();
+  if (!t) return '';
+  if (/^https?:\/\//i.test(t)) return escHtml(t);
+  if (/^data:image\/[a-z0-9.+-]+[;,]/i.test(t)) return escHtml(t);
+  if (/^[a-z][a-z0-9+.\-]*:/i.test(t) || /^\/\//.test(t)) return '';
+  return escHtml(t);
+}
+function safeUrl(u) {
+  const t = String(u == null ? '' : u).trim();
+  return /^https?:\/\//i.test(t) ? escHtml(t) : '';
+}
 async function rpc(name, body) {
   const r = await fetch(KONFIG.SUPABASE_URL + '/rest/v1/rpc/' + name, {
     method: 'POST',
@@ -432,10 +444,10 @@ function renderHead() {
     bd.innerHTML = bh.join('');
   }
   const av = $('#avatar');
-  const logo = resolveAsset(SITE.logoUrl);
+  const logo = safeImg(resolveAsset(SITE.logoUrl));
   if (logo) av.innerHTML = '<img src="' + escHtml(logo) + '" alt="" onerror="this.remove()">';
   else av.textContent = (name.trim()[0] || '·').toUpperCase();
-  const hero = resolveAsset(SITE.heroImage);
+  const hero = safeImg(resolveAsset(SITE.heroImage));
   if (hero) $('#cover').style.backgroundImage = "url('" + hero.replace(/'/g, '%27') + "')";
   const wa = String(SITE.depotPhone || '').replace(/[^0-9]/g, '');
   if (wa) {
@@ -456,7 +468,7 @@ function renderHead() {
     $('#bnBook').href = '#grid';
   }
   $('#foot').textContent = name + ' · Didukung oleh Jasa Rental — marketplace rental Indonesia';
-  document.addEventListener('error', function(e){ var t = e.target; if(t && t.tagName === 'IMG' && t.closest && t.closest('.pcard .ph')){ var card = t.closest('.pcard'); var nm = (card.querySelector('.pname') || {}).textContent || 'J'; var ct = (card.querySelector('.loc') || {}).textContent || 'Rental'; var d = document.createElement('div'); d.className = 'phempty'; d.innerHTML = '<span>' + nm.trim().charAt(0).toUpperCase() + '</span><small>' + ct + '</small>'; t.replaceWith(d); } }, true);
+  document.addEventListener('error', function(e){ var t = e.target; if(t && t.tagName === 'IMG' && t.closest && t.closest('.pcard .ph')){ var card = t.closest('.pcard'); var nm = (card.querySelector('.pname') || {}).textContent || 'J'; var ct = (card.querySelector('.loc') || {}).textContent || 'Rental'; var d = document.createElement('div'); d.className = 'phempty'; d.innerHTML = '<span>' + escHtml(nm.trim().charAt(0).toUpperCase()) + '</span><small>' + escHtml(ct) + '</small>'; t.replaceWith(d); } }, true);
   /* Statistik jujur — hanya angka yang benar-benar ada datanya di server:
      jumlah produk, jumlah kategori, dan unit tersedia saat ini. */
   const cats = new Set(ITEMS.map(i => i.category).filter(Boolean));
@@ -483,7 +495,7 @@ function cardHTML(p) {
   if (sale) tags.push('<span class="ptag">Dijual</span>');
   if (p.sizes && p.sizes.length) tags.push('<span class="ptag g">Ukuran: ' + p.sizes.map(s => escHtml(s.label)).join(', ') + '</span>');
   if (p.condition) tags.push('<span class="ptag g">' + escHtml(p.condition) + '</span>');
-  return '<article class="pcard"><div class="ph">' + (p.image ? '<img src="' + escHtml(p.image) + '" alt="" loading="lazy" onerror="this.remove()">' : '<div class="phempty"><span>' + escHtml((p.name || 'J').trim().charAt(0).toUpperCase()) + '</span><small>' + escHtml(p.category || 'Rental') + '</small></div>') + '</div>' +
+  return '<article class="pcard"><div class="ph">' + (safeImg(p.image) ? '<img src="' + safeImg(p.image) + '" alt="" loading="lazy" onerror="this.remove()">' : '<div class="phempty"><span>' + escHtml((p.name || 'J').trim().charAt(0).toUpperCase()) + '</span><small>' + escHtml(p.category || 'Rental') + '</small></div>') + '</div>' +
     '<div class="pbody"><div class="pname">' + escHtml(p.name) + '</div>' +
     (tags.length ? '<div class="ptags">' + tags.join('') + '</div>' : '') +
     '<div class="prow">' + (price > 0
@@ -522,7 +534,8 @@ function renderInfo() {
   const loc = [];
   if (SITE.address) loc.push(escHtml(SITE.address));
   if (SITE.openingHours) loc.push(escHtml(SITE.openingHours));
-  if (SITE.mapsUrl) loc.push('<a href="' + escHtml(SITE.mapsUrl) + '" target="_blank" rel="noopener">Lihat lokasi di Google Maps</a>');
+  const mapsUrl = safeUrl(SITE.mapsUrl);
+  if (mapsUrl) loc.push('<a href="' + mapsUrl + '" target="_blank" rel="noopener">Lihat lokasi di Google Maps</a>');
   if (loc.length) cols.push('<div><b style="font-size:13px">Lokasi &amp; Jam</b><p>' + loc.join('<br>') + '</p></div>');
   if (cols.length) { $('#infoCols').innerHTML = cols.join(''); $('#infoBox').style.display = ''; }
 }
@@ -534,7 +547,7 @@ function showError(notFound) {
     : 'Katalog belum bisa diambil dari server. Periksa koneksi internetmu, lalu muat ulang halaman ini.';
   $('#grid').innerHTML = '<div class="note"><b>' + (notFound ? 'Toko tidak ditemukan' : 'Katalog belum bisa dimuat') + '</b>' +
     (notFound ? 'Periksa kembali alamat toko yang kamu buka.'
-              : 'Kamu tetap bisa membuka halaman resmi toko ini: <a href="' + SHOP_URL + '">' + SHOP_URL.replace('https://', '') + '</a>') + '</div>';
+              : 'Kamu tetap bisa membuka halaman resmi toko ini: <a href="' + escHtml(SHOP_URL) + '">' + escHtml(SHOP_URL.replace('https://', '')) + '</a>') + '</div>';
   $('#stats').innerHTML = '';
   $('#tabs').innerHTML = '';
 }
@@ -658,9 +671,9 @@ function renderPayBoxDetail() {
   if (!box) return;
   const sel = document.getElementById('ckMethod');
   const m = payMethods()[Number(sel && sel.value ? sel.value : 0)];
-  if (m && m.image) {
+  if (m && safeImg(m.image)) {
     box.style.display = '';
-    box.innerHTML = '<img src="' + escHtml(m.image) + '" alt="Kode QR QRIS toko" style="width:220px;max-width:100%;border-radius:0;border:1px solid var(--line);background:#fff" onerror="this.parentNode.style.display=\'none\'">' +
+    box.innerHTML = '<img src="' + safeImg(m.image) + '" alt="Kode QR QRIS toko" style="width:220px;max-width:100%;border-radius:0;border:1px solid var(--line);background:#fff" onerror="this.parentNode.style.display=\'none\'">' +
       '<div style="font-size:12.5px;color:var(--mut);font-weight:600;margin-top:6px">Pindai QRIS di atas untuk membayar ke toko ini.</div>';
   } else { box.style.display = 'none'; box.innerHTML = ''; }
 }
