@@ -516,7 +516,15 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeL
 var SB = 'https://nuowbpevzfwobedtgxzm.supabase.co';
 var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im51b3dicGV2emZ3b2JlZHRneHptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMwMDEzMDIsImV4cCI6MjA3ODU3NzMwMn0.kOjEfUFYEb1eYnuCPyYxgt2yh6BfLc7RyAJDWApJ4eA';
 function rp(n){ return 'Rp' + Math.round(Number(n) || 0).toLocaleString('id-ID'); }
-function escL(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function escL(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function safeImg(u){
+  var t = String(u == null ? '' : u).trim();
+  if(!t) return '';
+  if(/^https?:\/\//i.test(t)) return escL(t);
+  if(/^data:image\/[a-z0-9.+-]+[;,]/i.test(t)) return escL(t);
+  if(/^[a-z][a-z0-9+.\-]*:/i.test(t) || /^\/\//.test(t)) return '';
+  return escL(t);
+}
 function rpcL(name){
   return fetch(SB + '/rest/v1/rpc/' + name, { method:'POST', headers:{ apikey:KEY, Authorization:'Bearer ' + KEY, 'Content-Type':'application/json' }, body:'{}' })
     .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
@@ -532,7 +540,7 @@ function setHero(i){
   heroCur = ((i % heroItems.length) + heroItems.length) % heroItems.length;
   var it = heroItems[heroCur];
   var img = document.getElementById('heroImg');
-  img.src = it.image; img.style.display = 'block';
+  img.src = safeImg(it.image); img.style.display = 'block';
   document.getElementById('heroEmpty').style.display = 'none';
   var city = cityOf(it);
   var hc = document.getElementById('heroCity');
@@ -553,8 +561,9 @@ function dealCard(x){
   var sale = x.type === 'sale';
   var price = sale ? x.price_sale : x.price_rental;
   var avail = (x.stock_base || 0) - (x.committed || 0);
-  var photo = x.image
-    ? '<img src="' + escL(x.image) + '" alt="' + escL(x.name) + '" loading="lazy" class="w-full h-full object-cover" onerror="this.parentNode.innerHTML=\'<div class=&quot;sw-photo-empty&quot;><span class=&quot;mono font-bold&quot; style=&quot;font-size:30px;color:var(--black)&quot;>' + escL((x.name || 'J').charAt(0).toUpperCase()) + '</span><span class=&quot;micro&quot;>Foto belum tersedia</span></div>\'">'
+  var img = safeImg(x.image);
+  var photo = img
+    ? '<img src="' + img + '" alt="' + escL(x.name) + '" loading="lazy" class="w-full h-full object-cover" onerror="this.parentNode.innerHTML=\'<div class=&quot;sw-photo-empty&quot;><span class=&quot;mono font-bold&quot; style=&quot;font-size:30px;color:var(--black)&quot;>' + escL((x.name || 'J').charAt(0).toUpperCase()) + '</span><span class=&quot;micro&quot;>Foto belum tersedia</span></div>\'">'
     : '<div class="sw-photo-empty"><span class="mono font-bold" style="font-size:30px;color:var(--black)">' + escL((x.name || 'J').charAt(0).toUpperCase()) + '</span><span class="micro">Foto belum tersedia</span></div>';
   return '<a class="sw-cell" href="marketplace/" style="border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)">'
     + '<div class="sw-photo relative" style="aspect-ratio:4/3;background:var(--paper)">' + photo
@@ -572,7 +581,7 @@ rpcL('marketplace_listings').then(function(rows){
   var items = rows.filter(function(x){ return ((x.stock_base || 0) - (x.committed || 0)) > 0; });
   items.sort(function(a, b){ return (b.image ? 1 : 0) - (a.image ? 1 : 0); });
   /* hero: 3 produk berfoto pertama */
-  heroItems = items.filter(function(x){ return !!x.image; }).slice(0, 3);
+  heroItems = items.filter(function(x){ return !!safeImg(x.image); }).slice(0, 3);
   if (heroItems.length) {
     document.getElementById('heroBtns').innerHTML = heroItems.map(function(_, i){
       return '<button type="button" class="hero-num-btn mono" onclick="setHero(' + i + ')">' + String(i + 1).padStart(2,'0') + '</button>';
