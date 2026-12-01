@@ -476,6 +476,14 @@ const MEMBER_SESSION_KEY = 'jr_member_session_v1'; // sesi member storefront (to
 const PICK_KEY = 'jr_tenant_pick_v1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeImg = u => {
+  const t = String(u == null ? '' : u).trim();
+  if (!t) return '';
+  if (/^https?:\/\//i.test(t)) return esc(t);
+  if (/^data:image\/[a-z0-9.+-]+[;,]/i.test(t)) return esc(t);
+  if (/^[a-z][a-z0-9+.\-]*:/i.test(t) || /^\/\//.test(t)) return '';
+  return esc(t);
+};
 const rp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
 const rpShort = n => { n = Number(n || 0); if (n >= 1000000) return 'Rp' + (n / 1000000).toLocaleString('id-ID', {maximumFractionDigits: 2}) + ' jt'; if (n >= 1000) return 'Rp' + Math.round(n / 1000) + ' rb'; return rp(n); };
 
@@ -752,7 +760,7 @@ function prodRow(it, lowOnly, editable) {
   const meta = [price, it.category || ''].filter(Boolean).join(' · ');
   const label = ready === 0 ? 'HABIS' : ready < tot ? 'MENIPIS' : 'siap';
   const acts = editable ? '<div class="pacts"><button class="pbtn" data-edit-prod="' + esc(it.id || '') + '">Edit</button><button class="pbtn del" data-del-prod="' + esc(it.id || '') + '">Hapus</button></div>' : '';
-  return '<div class="prod">' + (it.image ? '<img src="' + esc(it.image) + '" alt="" loading="lazy">' : '<img alt="">') +
+  return '<div class="prod">' + (safeImg(it.image) ? '<img src="' + safeImg(it.image) + '" alt="" loading="lazy">' : '<img alt="">') +
     '<div><div class="pn">' + esc(it.name || it.id || '') + '</div><div class="pm">' + esc(meta) + '</div>' + acts + '</div>' +
     '<div class="stk' + (ready < tot ? ' low' : '') + '"><b>' + ready + '/' + tot + '</b><span>' + label + '</span></div></div>';
 }
@@ -842,7 +850,7 @@ function renderShop() {
     { t: 'Template Toko', s: 'Tampilan halaman tokomu diatur lewat panel admin & layanan Jasa Rental. Template standar gratis; tema custom seperti BK Adventure adalah layanan berbayar.', c: '' },
     { id: 'setRekber', t: 'Rekber Aman', s: 'Memuat status Rekber tokomu…', c: '' },
     { id: 'setVerif', t: 'Verifikasi Toko', s: 'Memuat status verifikasi tokomu…', c: '' },
-    { t: 'Halaman Toko', s: 'jasa-rental.my.id/toko/?toko=' + tenant.slug, c: '<a href="../toko/?toko=' + tenant.slug + '" target="_blank" rel="noopener" style="font-weight:800;color:var(--green);text-decoration:none">Buka</a>' }
+    { t: 'Halaman Toko', s: 'jasa-rental.my.id/toko/?toko=' + esc(tenant.slug), c: '<a href="../toko/?toko=' + esc(tenant.slug) + '" target="_blank" rel="noopener" style="font-weight:800;color:var(--green);text-decoration:none">Buka</a>' }
   ];
   $('shopSettings').innerHTML = rows.map(r =>
     '<div class="setrow"' + (r.id ? ' id="' + r.id + '"' : '') + '><span style="flex:1"><span class="st-t">' + r.t + '</span><span class="st-s" style="display:block">' + r.s + '</span></span>' + (r.c || '') + '</div>').join('');
@@ -944,11 +952,11 @@ function renderOwnerReviews(list) {
       '<span class="stars">' + stars + '</span>' +
       (r.hidden ? '<span class="bdg grey">Disembunyikan Moderator</span>' : '') + '</div>' +
       (r.body ? '<div class="rb">' + esc(r.body) + '</div>' : '') +
-      (r.photo_url ? '<img src="' + esc(r.photo_url) + '" alt="" loading="lazy" style="width:100%;max-height:200px;object-fit:cover;border-radius:10px;margin-top:8px">' : '') +
+      (safeImg(r.photo_url) ? '<img src="' + safeImg(r.photo_url) + '" alt="" loading="lazy" style="width:100%;max-height:200px;object-fit:cover;border-radius:10px;margin-top:8px">' : '') +
       '<div class="rmeta">' + esc(itemName) + ' · Booking ' + esc(r.booking_code) + ' · ' + fmtTgl(r.created_at) + '</div>' +
       (r.store_reply
         ? '<div class="replybox"><b>Balasanmu:</b> ' + esc(r.store_reply) + '</div>'
-        : '<textarea id="reply-' + r.id + '" rows="2" maxlength="2000" placeholder="Tulis balasan untuk ulasan ini…"></textarea><button class="rbtn" data-reply="' + r.id + '">Kirim Balasan</button>') +
+        : '<textarea id="reply-' + esc(r.id) + '" rows="2" maxlength="2000" placeholder="Tulis balasan untuk ulasan ini…"></textarea><button class="rbtn" data-reply="' + esc(r.id) + '">Kirim Balasan</button>') +
       '</div>';
   }).join('');
   document.querySelectorAll('[data-reply]').forEach(b => b.onclick = () => sendReply(b.dataset.reply, b));
@@ -982,7 +990,7 @@ function renderRekberFund(bookings) {
   const held = tin - trel - tref;
   el.innerHTML = '<div class="lb">Rekber Aman — Dana di Platform</div>' +
     '<div class="big">' + rp(held) + ' <span style="font-size:12.5px;color:#94A3B8;font-weight:600">masih ditahan</span></div>' +
-    bookings.map(b => '<div style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.14);padding-top:9px;margin-top:9px;font-size:13px"><span><b>' + esc(b.code) + '</b> · ' + (FUND_STATUS[b.fund_status] || b.fund_status) + '</span><span>' + rp(b.amount_in) + '</span></div>').join('') +
+    bookings.map(b => '<div style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.14);padding-top:9px;margin-top:9px;font-size:13px"><span><b>' + esc(b.code) + '</b> · ' + esc(FUND_STATUS[b.fund_status] || b.fund_status || '') + '</span><span>' + rp(b.amount_in) + '</span></div>').join('') +
     '<p class="note">Total masuk ' + rp(tin) + ' · sudah dicairkan ' + rp(trel) + ' · dikembalikan ke penyewa ' + rp(tref) + '. Dana diteruskan ke toko sesudah barang kembali &amp; sewa selesai tanpa sengketa.</p>';
 }
 
@@ -1174,8 +1182,8 @@ function renderProfileEditor() {
   el.innerHTML =
     '<div class="fgrid">' +
     fldHtml('Nama toko', '<input id="spName" maxlength="80" value="' + esc(cfg.brandName || tenant.name || '') + '">', 'full') +
-    fldHtml('Logo toko', '<input id="spLogo" type="file" accept="image/*">' + (cfg.logoUrl ? '<img class="previmg" src="' + esc(cfg.logoUrl) + '" alt="Logo saat ini" loading="lazy">' : '')) +
-    fldHtml('Foto sampul', '<input id="spHero" type="file" accept="image/*">' + (cfg.heroImage ? '<img class="prevhero" src="' + esc(cfg.heroImage) + '" alt="Sampul saat ini" loading="lazy">' : '')) +
+    fldHtml('Logo toko', '<input id="spLogo" type="file" accept="image/*">' + (safeImg(cfg.logoUrl) ? '<img class="previmg" src="' + safeImg(cfg.logoUrl) + '" alt="Logo saat ini" loading="lazy">' : '')) +
+    fldHtml('Foto sampul', '<input id="spHero" type="file" accept="image/*">' + (safeImg(cfg.heroImage) ? '<img class="prevhero" src="' + safeImg(cfg.heroImage) + '" alt="Sampul saat ini" loading="lazy">' : '')) +
     fldHtml('Alamat / kota tampilan', '<input id="spAddress" maxlength="160" placeholder="mis. Jl. Merdeka No. 1, Medan" value="' + esc(cfg.address || '') + '">', 'full') +
     fldHtml('Nomor WhatsApp depot', '<input id="spPhone" maxlength="30" placeholder="08xxxxxxxxxx" value="' + esc(cfg.depotPhone || '') + '">') +
     fldHtml('Tautan peta (boleh kosong)', '<input id="spMaps" maxlength="400" placeholder="https://maps.google.com/…" value="' + esc(cfg.mapsUrl || '') + '">') +
@@ -1242,7 +1250,7 @@ function payRowHtml(m) {
     '<input class="pmholder" placeholder="Atas nama" value="' + esc(m.holder) + '">' +
     '<button class="pmdel" data-pmdel>Hapus</button>' +
     '<div class="pmqr" data-qrimg="' + esc(m.image || '') + '" style="flex-basis:100%;display:' + (m.brand === 'QRIS' ? 'flex' : 'none') + ';align-items:center;gap:10px;flex-wrap:wrap">' +
-      '<span class="pmqrprev">' + (m.image ? '<img src="' + esc(m.image) + '" alt="QRIS toko" style="width:74px;height:74px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:0">' : '') + '</span>' +
+      '<span class="pmqrprev">' + (safeImg(m.image) ? '<img src="' + safeImg(m.image) + '" alt="QRIS toko" style="width:74px;height:74px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:0">' : '') + '</span>' +
       '<label class="pbtn" style="cursor:pointer">Unggah Foto QRIS<input type="file" class="pmqrfile" accept="image/*" hidden></label>' +
       '<button class="pmdel" data-qrdel style="display:' + (m.image ? '' : 'none') + '">Hapus Foto</button>' +
       '<span class="pmqrnote" style="font-size:12px;color:var(--mut);font-weight:600">Foto kode QR QRIS tokomu — tampil ke penyewa saat checkout memilih QRIS.</span>' +
@@ -1250,7 +1258,7 @@ function payRowHtml(m) {
 }
 function renderQrBlock(block) {
   const url = block.dataset.qrimg || '';
-  block.querySelector('.pmqrprev').innerHTML = url ? '<img src="' + esc(url) + '" alt="QRIS toko" style="width:74px;height:74px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:0">' : '';
+  block.querySelector('.pmqrprev').innerHTML = safeImg(url) ? '<img src="' + safeImg(url) + '" alt="QRIS toko" style="width:74px;height:74px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:0">' : '';
   block.querySelector('[data-qrdel]').style.display = url ? '' : 'none';
   block.querySelector('.pmqrnote').textContent = url ? 'Foto QRIS terpasang — jangan lupa klik Simpan Metode Pembayaran.' : 'Foto kode QR QRIS tokomu — tampil ke penyewa saat checkout memilih QRIS.';
 }
