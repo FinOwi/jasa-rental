@@ -18,99 +18,105 @@
 </script>
 <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 <style>
-  /* ============ SWISS MONOCHROME V4 (porting Tahap 1: landing) ============ */
+  /* ============ CLEAN BLUE V6 (porting Tahap 1: landing) ============ */
   :root{
-    --white:#FFFFFF; --paper:#F5F5F5; --hover:#ECECEC; --rule:#E2E2E2; --rule-mid:#BFBFBF;
-    --ink-3:#767676; --ink-2:#404040; --black:#0A0A0A;
+    --canvas:#F5F7FA; --surface:#FFFFFF; --surface-soft:#F8FAFC;
+    --blue:#1254B3; --blue-hover:#0D4291; --blue-soft:#EDF4FF; --blue-line:#D4E4FF;
+    --ink:#111827; --ink-2:#475569; --mut:#64748B;
+    --line:#E2E8F0; --line-strong:#CBD5E1; --danger:#DC2626;
+    --shadow-sm:0 2px 10px rgba(15,23,42,.04); --shadow-md:0 10px 28px rgba(15,23,42,.07);
+    /* alias nama lama (dipakai inline style hasil render script — script tidak diubah) */
+    --white:#FFFFFF; --paper:#F8FAFC; --hover:#EDF4FF; --rule:#E2E8F0; --rule-mid:#CBD5E1;
+    --ink-3:#64748B; --black:#111827;
   }
   *{box-sizing:border-box}
   html{overflow-x:clip;scroll-behavior:smooth}
-  body{margin:0;background:var(--white);color:var(--black);font-family:"Helvetica Neue",Helvetica,-apple-system,"Inter",Arial,sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
-  ::selection{background:var(--black);color:var(--white)}
-  .mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
-  .micro{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  body{margin:0;background:var(--canvas);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  ::selection{background:var(--blue);color:var(--white)}
+  .mono{font-variant-numeric:tabular-nums}
+  .micro{font-size:11px;letter-spacing:.02em;font-weight:600}
   img{display:block}
   a{color:inherit}
   button{font-family:inherit;cursor:pointer}
   input,select{font-family:inherit;font-size:14px}
   @media (max-width:640px){ input,select{font-size:16px} }
 
-  .sw-btn-solid{display:inline-flex;align-items:center;gap:8px;background:var(--black);color:var(--white);border:1.5px solid var(--black);padding:10px 18px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .15s,color .15s;white-space:nowrap}
-  .sw-btn-solid:hover{background:var(--white);color:var(--black)}
-  .sw-btn-outline{display:inline-flex;align-items:center;gap:8px;background:var(--white);color:var(--black);border:1.5px solid var(--black);padding:10px 18px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .15s,color .15s;white-space:nowrap}
-  .sw-btn-outline:hover{background:var(--black);color:var(--white)}
-  .sw-btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--black);border:1.5px solid transparent;padding:10px 12px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:border-color .15s;white-space:nowrap}
-  .sw-btn-ghost:hover{border-color:var(--black)}
+  .sw-btn-solid{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:var(--white);border:1px solid var(--blue);border-radius:999px;padding:10px 20px;font-size:13px;font-weight:700;text-decoration:none;transition:background .15s,border-color .15s;white-space:nowrap}
+  .sw-btn-solid:hover{background:var(--blue-hover);border-color:var(--blue-hover)}
+  .sw-btn-outline{display:inline-flex;align-items:center;gap:8px;background:var(--white);color:var(--ink);border:1px solid var(--line-strong);border-radius:999px;padding:10px 20px;font-size:13px;font-weight:700;text-decoration:none;transition:all .15s;white-space:nowrap}
+  .sw-btn-outline:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+  .sw-btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--ink-2);border:1px solid transparent;border-radius:999px;padding:10px 14px;font-size:13px;font-weight:700;text-decoration:none;transition:all .15s;white-space:nowrap}
+  .sw-btn-ghost:hover{background:var(--blue-soft);color:var(--blue)}
 
-  .badge-rekber{display:inline-flex;align-items:center;background:var(--black);color:var(--white);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px}
-  .badge-direct{display:inline-flex;align-items:center;background:var(--white);color:var(--ink-2);border:1px dashed var(--ink-3);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px}
-  .badge-type{display:inline-flex;align-items:center;background:var(--white);color:var(--black);border:1px solid var(--black);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px}
-  .badge-out{display:inline-flex;align-items:center;background:var(--paper);color:var(--ink-3);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px}
+  .badge-rekber{display:inline-flex;align-items:center;background:var(--blue);color:var(--white);font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .badge-direct{display:inline-flex;align-items:center;background:var(--white);color:var(--ink-2);border:1px dashed var(--line-strong);font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .badge-type{display:inline-flex;align-items:center;background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue-line);font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .badge-out{display:inline-flex;align-items:center;background:var(--surface-soft);color:var(--mut);font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
 
-  .nav-tab{position:relative;background:none;border:none;padding:8px 2px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);text-decoration:none;transition:color .15s}
-  .nav-tab:hover{color:var(--black)}
-  .nav-tab.active{color:var(--black)}
-  .nav-tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--black)}
+  .nav-tab{position:relative;background:none;border:none;padding:8px 2px;font-size:13.5px;font-weight:600;color:var(--ink-2);text-decoration:none;transition:color .15s}
+  .nav-tab:hover{color:var(--ink)}
+  .nav-tab.active{color:var(--blue);font-weight:700}
+  .nav-tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--blue);border-radius:999px}
 
-  .sw-input{width:100%;background:var(--white);border:1px solid var(--rule);color:var(--black);padding:11px 12px;outline:none;transition:border-color .15s;border-radius:0;appearance:none}
-  .sw-input:focus{border-color:var(--black)}
-  .sw-input::placeholder{color:var(--ink-3)}
+  .sw-input{width:100%;background:var(--white);border:1px solid var(--line);color:var(--ink);padding:11px 12px;outline:none;transition:border-color .15s,box-shadow .15s;border-radius:14px;appearance:none}
+  .sw-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .sw-input::placeholder{color:#94A3B8}
 
   .sw-cell{position:relative;background:var(--white);transition:background .15s;text-decoration:none;color:inherit;display:block}
-  .sw-cell:hover{background:#FAFAFA}
+  .sw-cell:hover{background:var(--surface-soft)}
   .sw-cell .sw-photo{overflow:hidden}
   .sw-cell .sw-photo img{transition:transform .5s cubic-bezier(.22,.61,.36,1)}
   .sw-cell:hover .sw-photo img{transform:scale(1.03)}
-  .sw-cta-bar{position:absolute;left:0;right:0;bottom:0;background:var(--black);color:var(--white);padding:9px 14px;display:flex;justify-content:space-between;align-items:center;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none}
+  .sw-cta-bar{position:absolute;left:0;right:0;bottom:0;background:var(--blue);color:var(--white);padding:9px 14px;display:flex;justify-content:space-between;align-items:center;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none}
   .sw-cell:hover .sw-cta-bar{opacity:1;transform:translateY(0)}
   @media (hover:none){ .sw-cta-bar{opacity:1;transform:none} }
-  .sw-photo-empty{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--paper);color:var(--ink-3)}
+  .sw-photo-empty{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--surface-soft);color:var(--mut)}
 
-  .hero-num-btn{flex:1;background:var(--white);border:1px solid var(--rule);padding:9px 0;font-size:11px;color:var(--ink-3);transition:all .15s}
-  .hero-num-btn:hover{border-color:var(--black);color:var(--black)}
-  .hero-num-btn.on{background:var(--black);color:var(--white);border-color:var(--black)}
+  .hero-num-btn{flex:1;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:9px 0;font-size:12px;color:var(--mut);transition:all .15s}
+  .hero-num-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+  .hero-num-btn.on{background:var(--blue);color:var(--white);border-color:var(--blue)}
 
-  .sw-chip{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1px solid var(--rule-mid);color:var(--ink-2);padding:7px 12px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:all .15s}
-  .sw-chip:hover{border-color:var(--black);color:var(--black)}
+  .sw-chip{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1px solid var(--line);color:var(--ink-2);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;text-decoration:none;transition:all .15s;box-shadow:var(--shadow-sm)}
+  .sw-chip:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
 
   .catcell{display:flex;flex-direction:column;gap:8px;padding:20px;text-decoration:none;color:inherit;background:var(--white);transition:background .15s}
-  .catcell:hover{background:var(--paper)}
-  .catcell .cic{width:38px;height:38px;border:1.5px solid var(--black);display:flex;align-items:center;justify-content:center;color:var(--black)}
+  .catcell:hover{background:var(--surface-soft)}
+  .catcell .cic{width:38px;height:38px;border:1px solid var(--blue-line);border-radius:12px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;color:var(--blue)}
   .catcell .cic svg{width:20px;height:20px}
 
-  .sw-faq{border-bottom:1px solid var(--rule)}
-  .sw-faq>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:none;text-align:left;padding:18px 4px;font-size:14px;font-weight:600;color:var(--black)}
-  .sw-faq .fi{font-size:18px;font-weight:300;color:var(--ink-3);transition:transform .2s;flex:none}
+  .sw-faq{border-bottom:1px solid var(--line)}
+  .sw-faq>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:none;text-align:left;padding:18px 4px;font-size:14px;font-weight:600;color:var(--ink)}
+  .sw-faq .fi{font-size:18px;font-weight:300;color:var(--mut);transition:transform .2s;flex:none}
   .sw-faq.open .fi{transform:rotate(45deg)}
   .sw-faq .fa{display:none;padding:0 4px 18px;color:var(--ink-2);font-size:13.5px;max-width:720px}
   .sw-faq.open .fa{display:block}
 
   .price-cell{padding:26px;background:var(--white)}
-  .price-cell.hot{background:var(--black);color:var(--white)}
-  .price-cell.hot .micro,.price-cell.hot .pnote{color:#BFBFBF}
+  .price-cell.hot{background:var(--blue);color:var(--white)}
+  .price-cell.hot .micro,.price-cell.hot .pnote{color:var(--blue-line)}
 
-  /* modal login (dipertahankan dari live, gaya V4) */
-  #loginModal{position:fixed;inset:0;z-index:90;background:rgba(10,10,10,.45);align-items:center;justify-content:center;padding:16px}
-  .login-card{background:var(--white);border:1.5px solid var(--black);width:100%;max-width:430px;padding:26px;position:relative}
-  .login-opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:var(--white);border:1.5px solid var(--rule);padding:16px;cursor:pointer;transition:border-color .15s;margin-top:12px}
-  .login-opt:hover{border-color:var(--black)}
-  .login-opt .lo-ic{width:42px;height:42px;flex:none;background:var(--black);color:var(--white);display:flex;align-items:center;justify-content:center}
+  /* modal login (dipertahankan dari live, gaya V6) */
+  #loginModal{position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.45);align-items:center;justify-content:center;padding:16px}
+  .login-card{background:var(--white);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-md);width:100%;max-width:430px;padding:26px;position:relative}
+  .login-opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;transition:all .15s;margin-top:12px}
+  .login-opt:hover{border-color:var(--blue);background:var(--blue-soft)}
+  .login-opt .lo-ic{width:42px;height:42px;flex:none;background:var(--blue);color:var(--white);border-radius:12px;display:flex;align-items:center;justify-content:center}
   .login-opt .lo-ic svg{width:21px;height:21px}
   .login-opt b{display:block;font-size:15px}
-  .login-opt span{display:block;color:var(--ink-3);font-size:12.5px;margin-top:2px;line-height:1.45}
-  .login-opt .lo-go{display:block;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--black)}
-  #loginModalClose{position:absolute;top:10px;right:10px;width:34px;height:34px;border:none;background:var(--paper);font-size:16px;line-height:1;color:var(--black)}
-  #loginModalClose:hover{background:var(--hover)}
+  .login-opt span{display:block;color:var(--mut);font-size:12.5px;margin-top:2px;line-height:1.45}
+  .login-opt .lo-go{display:block;margin-top:8px;font-size:12px;font-weight:700;color:var(--blue)}
+  #loginModalClose{position:absolute;top:10px;right:10px;width:34px;height:34px;border:none;background:var(--surface-soft);border-radius:999px;font-size:16px;line-height:1;color:var(--ink)}
+  #loginModalClose:hover{background:var(--blue-soft);color:var(--blue)}
 </style>
 </head>
 <body>
 
 <!-- ================= HEADER ================= -->
-<header class="sticky top-0 z-40 bg-white" style="border-bottom:1.5px solid var(--black)">
+<header class="sticky top-0 z-40 bg-white" style="border-bottom:1px solid var(--line)">
   <div class="max-w-[1240px] mx-auto px-4 md:px-6">
     <div class="flex items-center gap-5 md:gap-8 h-[60px]">
       <a href="#" class="flex items-center gap-3 no-underline flex-none">
-        <span class="flex items-center justify-center text-white font-bold" style="width:34px;height:34px;background:var(--black);font-size:12px;letter-spacing:.04em">JR</span>
+        <span class="flex items-center justify-center text-white font-bold" style="width:34px;height:34px;background:var(--blue);border-radius:12px;font-size:12px;letter-spacing:.04em">JR</span>
         <span class="leading-none">
           <span class="block font-bold" style="font-size:16px;letter-spacing:-.01em">Jasa Rental</span>
           <span class="micro block mt-1" style="color:var(--ink-3)">Marketplace Rental Indonesia</span>
@@ -136,17 +142,17 @@
 <section style="border-bottom:1px solid var(--rule)">
   <div class="max-w-[1240px] mx-auto px-4 md:px-6 py-10 md:py-16 grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
     <div class="lg:col-span-7">
-      <p class="micro flex items-center gap-2" style="color:var(--ink-3)"><span style="width:7px;height:7px;background:var(--black);display:inline-block"></span> Marketplace Rental Indonesia · FinOwi Id</p>
+      <p class="micro flex items-center gap-2" style="color:var(--ink-3)"><span style="width:7px;height:7px;background:var(--blue);border-radius:999px;display:inline-block"></span> Marketplace Rental Indonesia · FinOwi Id</p>
       <h1 class="font-bold" style="font-size:clamp(32px,4.6vw,52px);line-height:1.04;letter-spacing:-.02em;margin:18px 0 0">Sewa apa saja, dari toko rental yang sudah diperiksa.</h1>
       <p class="mt-5" style="color:var(--ink-2);font-size:15.5px;max-width:560px">Satu tempat untuk menyewa kendaraan, tenda, kamera, alat event, dan banyak lagi — langsung dari toko rental di berbagai kota. Bayar lewat <b>Rekber Aman</b> (dana ditahan sampai barang diterima) atau langsung ke toko.</p>
 
       <form class="mt-8" action="marketplace/" method="get">
-        <div class="grid grid-cols-12" style="border:1.5px solid var(--black)">
-          <div class="col-span-12 sm:col-span-8" style="border-right:1.5px solid var(--black)">
+        <div class="grid grid-cols-12" style="border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:var(--white)">
+          <div class="col-span-12 sm:col-span-8" style="border-right:1px solid var(--line)">
             <label class="micro block px-3 pt-2.5" style="color:var(--ink-3)" for="heroQ">Kata Kunci</label>
             <input class="w-full px-3 pb-2.5 pt-0.5 outline-none" id="heroQ" type="search" name="q" placeholder="Cari tenda, kamera, mobil…" style="border:none;background:transparent" autocomplete="off">
           </div>
-          <button class="col-span-12 sm:col-span-4 text-white font-bold micro flex items-center justify-center gap-2 py-3.5 sm:py-0" type="submit" style="background:var(--black);letter-spacing:.14em">Cari Unit <span aria-hidden="true">→</span></button>
+          <button class="col-span-12 sm:col-span-4 text-white font-bold micro flex items-center justify-center gap-2 py-3.5 sm:py-0" type="submit" style="background:var(--blue)">Cari Unit <span aria-hidden="true">→</span></button>
         </div>
       </form>
 
@@ -168,17 +174,17 @@
     </div>
 
     <div class="lg:col-span-5" id="heroPanel">
-      <div class="relative" style="border:1.5px solid var(--black);background:var(--paper);aspect-ratio:4/3;overflow:hidden">
+      <div class="relative" style="border:1px solid var(--line);border-radius:20px;background:var(--surface-soft);aspect-ratio:4/3;overflow:hidden;box-shadow:var(--shadow-sm)">
         <img id="heroImg" alt="Produk pilihan dari toko di Jasa Rental" class="absolute inset-0 w-full h-full object-cover" style="display:none">
         <div id="heroEmpty" class="absolute inset-0 flex flex-col items-center justify-center gap-2" style="color:var(--ink-3)">
-          <span class="mono font-bold" style="font-size:44px;color:var(--black)">JR</span>
+          <span class="mono font-bold" style="font-size:44px;color:var(--blue)">JR</span>
           <span class="micro">Katalog Langsung dari Toko</span>
         </div>
         <div class="absolute top-3 left-3 flex gap-2">
           <span class="badge-rekber">■ Rekber Aman</span>
           <span class="badge-type" id="heroCity" style="display:none"></span>
         </div>
-        <span class="mono absolute bottom-3 right-3 text-white" id="heroIndex" style="background:var(--black);font-size:11px;padding:5px 9px;display:none">01 / 03</span>
+        <span class="mono absolute bottom-3 right-3 text-white" id="heroIndex" style="background:var(--blue);border-radius:999px;font-size:11px;padding:5px 9px;display:none">01 / 03</span>
       </div>
       <div class="flex items-end justify-between gap-4 mt-4">
         <div class="min-w-0">
@@ -193,10 +199,10 @@
   </div>
   <div class="max-w-[1240px] mx-auto px-4 md:px-6 pb-10 md:pb-14">
     <div class="grid grid-cols-2 lg:grid-cols-4" style="border:1px solid var(--rule)">
-      <div class="p-4 flex items-center gap-3" style="border-right:1px solid var(--rule)"><span style="width:8px;height:8px;background:var(--black);flex:none"></span><span class="micro" style="letter-spacing:.1em">Rekber Aman Tersedia</span></div>
-      <div class="p-4 flex items-center gap-3" style="border-right:1px solid var(--rule)"><span style="width:8px;height:8px;background:var(--black);flex:none"></span><span class="micro" style="letter-spacing:.1em">Identitas &amp; Rekening Toko Terverifikasi</span></div>
-      <div class="p-4 flex items-center gap-3" style="border-right:1px solid var(--rule)"><span style="width:8px;height:8px;background:var(--black);flex:none"></span><span class="micro" style="letter-spacing:.1em">Stok Tampil Real-Time</span></div>
-      <div class="p-4 flex items-center gap-3"><span style="width:8px;height:8px;background:var(--black);flex:none"></span><span class="micro" style="letter-spacing:.1em">Ulasan Hanya dari Penyewa Nyata</span></div>
+      <div class="p-4 flex items-center gap-3" style="border-right:1px solid var(--rule)"><span style="width:8px;height:8px;background:var(--blue);border-radius:999px;flex:none"></span><span class="micro" style="letter-spacing:.1em">Rekber Aman Tersedia</span></div>
+      <div class="p-4 flex items-center gap-3" style="border-right:1px solid var(--rule)"><span style="width:8px;height:8px;background:var(--blue);border-radius:999px;flex:none"></span><span class="micro" style="letter-spacing:.1em">Identitas &amp; Rekening Toko Terverifikasi</span></div>
+      <div class="p-4 flex items-center gap-3" style="border-right:1px solid var(--rule)"><span style="width:8px;height:8px;background:var(--blue);border-radius:999px;flex:none"></span><span class="micro" style="letter-spacing:.1em">Stok Tampil Real-Time</span></div>
+      <div class="p-4 flex items-center gap-3"><span style="width:8px;height:8px;background:var(--blue);border-radius:999px;flex:none"></span><span class="micro" style="letter-spacing:.1em">Ulasan Hanya dari Penyewa Nyata</span></div>
     </div>
   </div>
 </section>
@@ -256,31 +262,31 @@
 </section>
 
 <!-- ================= REKBER ================= -->
-<section id="rekber" style="background:var(--black);color:var(--white)">
+<section id="rekber" style="background:var(--ink);color:var(--white)">
   <div class="max-w-[1240px] mx-auto px-4 md:px-6 py-12 md:py-16">
     <div class="grid lg:grid-cols-12 gap-10">
       <div class="lg:col-span-5">
-        <p class="micro" style="color:#BFBFBF">04 / Rekber Aman</p>
+        <p class="micro" style="color:#94A3B8">04 / Rekber Aman</p>
         <h2 class="font-bold" style="font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;margin:8px 0 14px">Uangmu ditahan dulu. Baru diteruskan setelah barang di tanganmu.</h2>
-        <p style="color:#D8D8D8">Rekber (rekening bersama) adalah cara bayar paling aman di Jasa Rental: pembayaranmu ditahan oleh platform, dan hanya diteruskan ke toko setelah kamu menerima barangnya. Toko mengaktifkan Rekber secara sukarela — cari label <b>Rekber Aman</b> di halaman toko.</p>
-        <p class="mono mt-5" style="font-size:13px;color:#BFBFBF">Biaya Rekber: 3% dari nilai transaksi, ditanggung penyewa, tampil sebelum kamu membayar.</p>
+        <p style="color:#E2E8F0">Rekber (rekening bersama) adalah cara bayar paling aman di Jasa Rental: pembayaranmu ditahan oleh platform, dan hanya diteruskan ke toko setelah kamu menerima barangnya. Toko mengaktifkan Rekber secara sukarela — cari label <b>Rekber Aman</b> di halaman toko.</p>
+        <p class="mono mt-5" style="font-size:13px;color:#94A3B8">Biaya Rekber: 3% dari nilai transaksi, ditanggung penyewa, tampil sebelum kamu membayar.</p>
       </div>
       <div class="lg:col-span-7">
-        <div class="grid sm:grid-cols-2 gap-px" style="background:#2A2A2A;border:1px solid #2A2A2A">
-          <div class="p-5" style="background:var(--black)"><div class="mono font-bold" style="font-size:20px">01</div><h3 class="font-bold mt-2">Kamu membayar ke Rekber</h3><p class="mt-1.5" style="color:#BFBFBF;font-size:13px">Pembayaran masuk ke rekening bersama Jasa Rental, bukan langsung ke toko.</p></div>
-          <div class="p-5" style="background:var(--black)"><div class="mono font-bold" style="font-size:20px">02</div><h3 class="font-bold mt-2">Toko menyiapkan barang</h3><p class="mt-1.5" style="color:#BFBFBF;font-size:13px">Toko menerima notifikasi pesanan dan menyiapkan unit sesuai jadwal sewa.</p></div>
-          <div class="p-5" style="background:var(--black)"><div class="mono font-bold" style="font-size:20px">03</div><h3 class="font-bold mt-2">Kamu menerima barang</h3><p class="mt-1.5" style="color:#BFBFBF;font-size:13px">Ambil di toko atau terima pengantaran, lalu periksa kondisi barangnya.</p></div>
-          <div class="p-5" style="background:var(--black)"><div class="mono font-bold" style="font-size:20px">04</div><h3 class="font-bold mt-2">Dana diteruskan ke toko</h3><p class="mt-1.5" style="color:#BFBFBF;font-size:13px">Setelah masa sewa selesai dan barang kembali, dana diteruskan ke toko. Ada masalah? Tim kami memediasi.</p></div>
+        <div class="grid sm:grid-cols-2 gap-px" style="background:#334155;border:1px solid #334155">
+          <div class="p-5" style="background:var(--ink)"><div class="mono font-bold" style="font-size:20px">01</div><h3 class="font-bold mt-2">Kamu membayar ke Rekber</h3><p class="mt-1.5" style="color:#CBD5E1;font-size:13px">Pembayaran masuk ke rekening bersama Jasa Rental, bukan langsung ke toko.</p></div>
+          <div class="p-5" style="background:var(--ink)"><div class="mono font-bold" style="font-size:20px">02</div><h3 class="font-bold mt-2">Toko menyiapkan barang</h3><p class="mt-1.5" style="color:#CBD5E1;font-size:13px">Toko menerima notifikasi pesanan dan menyiapkan unit sesuai jadwal sewa.</p></div>
+          <div class="p-5" style="background:var(--ink)"><div class="mono font-bold" style="font-size:20px">03</div><h3 class="font-bold mt-2">Kamu menerima barang</h3><p class="mt-1.5" style="color:#CBD5E1;font-size:13px">Ambil di toko atau terima pengantaran, lalu periksa kondisi barangnya.</p></div>
+          <div class="p-5" style="background:var(--ink)"><div class="mono font-bold" style="font-size:20px">04</div><h3 class="font-bold mt-2">Dana diteruskan ke toko</h3><p class="mt-1.5" style="color:#CBD5E1;font-size:13px">Setelah masa sewa selesai dan barang kembali, dana diteruskan ke toko. Ada masalah? Tim kami memediasi.</p></div>
         </div>
       </div>
     </div>
-    <div class="grid md:grid-cols-2 gap-px mt-10" style="background:#2A2A2A;border:1px solid #2A2A2A">
-      <div class="p-6" style="background:var(--white);color:var(--black)">
+    <div class="grid md:grid-cols-2 gap-px mt-10" style="background:#334155;border:1px solid #334155">
+      <div class="p-6" style="background:var(--white);color:var(--ink)">
         <span class="badge-rekber">■ Rekber Aman</span>
         <h3 class="font-bold mt-3" style="font-size:16px">Bayar lewat Rekber Jasa Rental</h3>
         <p class="mt-2" style="color:var(--ink-2)">Dana ditahan platform sampai barang diterima. Bukti pembayaran terverifikasi, ada jalur mediasi bila terjadi sengketa, dan riwayat transaksi tercatat rapi.</p>
       </div>
-      <div class="p-6" style="background:var(--white);color:var(--black)">
+      <div class="p-6" style="background:var(--white);color:var(--ink)">
         <span class="badge-direct">□ Bayar Langsung</span>
         <h3 class="font-bold mt-3" style="font-size:16px">Bayar langsung ke toko</h3>
         <p class="mt-2" style="color:var(--ink-2)">Transfer langsung ke rekening toko seperti transaksi rental biasa. Ditandai jelas sebagai <b>Transaksi Langsung — tanpa perlindungan Rekber</b> agar kamu tahu persis risikonya.</p>
@@ -355,10 +361,10 @@
 </section>
 
 <!-- ================= CTA AKHIR ================= -->
-<section style="background:var(--black);color:var(--white)">
+<section style="background:var(--blue);color:var(--white)">
   <div class="max-w-[1240px] mx-auto px-4 md:px-6 py-14 md:py-20 text-center">
     <h2 class="font-bold" style="font-size:clamp(26px,3.6vw,40px);letter-spacing:-.02em;line-height:1.1">Mulai sewa, atau mulai jualan sewa.</h2>
-    <p class="mt-4 mx-auto" style="color:#BFBFBF;max-width:520px">Penyewa menemukan barang dari toko yang jelas identitasnya. Pemilik rental mendapatkan etalase dan sistem booking tanpa ribet.</p>
+    <p class="mt-4 mx-auto" style="color:var(--blue-line);max-width:520px">Penyewa menemukan barang dari toko yang jelas identitasnya. Pemilik rental mendapatkan etalase dan sistem booking tanpa ribet.</p>
     <div class="flex flex-wrap justify-center gap-3 mt-8">
       <a class="sw-btn-outline" href="marketplace/" style="background:var(--white)">Jelajahi Marketplace</a>
       <a class="sw-btn-outline" href="daftar/" style="background:transparent;color:var(--white);border-color:var(--white)">Daftarkan Toko Gratis</a>
@@ -367,12 +373,12 @@
 </section>
 
 <!-- ================= FOOTER ================= -->
-<footer style="border-top:1.5px solid var(--black)">
+<footer style="border-top:1px solid var(--line)">
   <div class="max-w-[1240px] mx-auto px-4 md:px-6 py-10">
     <div class="flex flex-col md:flex-row md:items-start justify-between gap-8">
       <div>
         <div class="flex items-center gap-3">
-          <span class="flex items-center justify-center text-white font-bold" style="width:30px;height:30px;background:var(--black);font-size:11px">JR</span>
+          <span class="flex items-center justify-center text-white font-bold" style="width:30px;height:30px;background:var(--blue);border-radius:10px;font-size:11px">JR</span>
           <span class="font-bold" style="font-size:15px">Jasa Rental</span>
         </div>
         <p class="mt-3" style="color:var(--ink-3);font-size:12.5px;max-width:340px">Marketplace rental Indonesia oleh FinOwi Id. Sewa dari toko terverifikasi, dengan opsi Rekber Aman.</p>
