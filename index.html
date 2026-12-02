@@ -560,6 +560,8 @@ document.querySelectorAll('.faqitem button').forEach(b => b.onclick = () => b.pa
   var grid = document.getElementById('dealGrid'); if(!grid) return;
   var SB = 'https://nuowbpevzfwobedtgxzm.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im51b3dicGV2emZ3b2JlZHRneHptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQwNjk5MjYsImV4cCI6MjEwOTY0NTkyNn0.-kSflWBRXeKtr2idO8bmEIcoipUO9pbNN-uOWapiS2M';
   function rp(n){ return 'Rp' + Number(n || 0).toLocaleString('id-ID'); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function safeImg(u){ var t = String(u || '').trim(); return /^(https?:\/\/|\/[^/])/i.test(t) ? esc(t) : ''; }
   fetch(SB + '/rest/v1/rpc/marketplace_listings', {method:'POST', headers:{'apikey':KEY, 'Authorization':'Bearer ' + KEY, 'Content-Type':'application/json'}, body:'{}'})
     .then(function(r){ return r.json(); })
     .then(function(rows){
@@ -571,9 +573,9 @@ document.querySelectorAll('.faqitem button').forEach(b => b.onclick = () => b.pa
       if(!items.length){ document.getElementById('pilihan').style.display = 'none'; return; }
       grid.innerHTML = items.map(function(x){
         var sale = x.type === 'sale';
-        var huruf = (x.name || 'J').trim().charAt(0).toUpperCase();
-        var ph = x.image ? '<img src="' + x.image + '" alt="" loading="lazy" onerror="this.parentNode.innerHTML=\'<div class=phempty><span>' + huruf + '</span></div>\'">' : '<div class="phempty"><span>' + huruf + '</span></div>';
-        return '<a class="dcard" href="marketplace/"><div class="dph">' + ph + '</div><div class="dbody"><div class="dname">' + x.name + '</div><div class="dstore">' + x.shop_name + '</div><div class="dprice">' + rp(sale ? x.price_sale : x.price_rental) + '<span>' + (sale ? ' · dijual' : ' /hari') + '</span></div></div></a>';
+        var huruf = esc((x.name || 'J').trim().charAt(0)).toUpperCase();
+        var ph = safeImg(x.image) ? '<img src="' + safeImg(x.image) + '" alt="" loading="lazy" onerror="this.remove()">' : '<div class="phempty"><span>' + huruf + '</span></div>';
+        return '<a class="dcard" href="marketplace/"><div class="dph">' + ph + '</div><div class="dbody"><div class="dname">' + esc(x.name) + '</div><div class="dstore">' + esc(x.shop_name) + '</div><div class="dprice">' + rp(sale ? x.price_sale : x.price_rental) + '<span>' + (sale ? ' · dijual' : ' /hari') + '</span></div></div></a>';
       }).join('');
     })
     .catch(function(){ var p = document.getElementById('pilihan'); if(p) p.style.display = 'none'; });
