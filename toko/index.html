@@ -378,7 +378,7 @@ function renderHead() {
     $('#bnBook').href = '#grid';
   }
   $('#foot').textContent = name + ' · Didukung oleh Jasa Rental — marketplace rental Indonesia';
-  document.addEventListener('error', function(e){ var t = e.target; if(t && t.tagName === 'IMG' && t.closest && t.closest('.pcard .ph')){ var card = t.closest('.pcard'); var nm = (card.querySelector('.pname') || {}).textContent || 'J'; var ct = (card.querySelector('.loc') || {}).textContent || 'Rental'; var d = document.createElement('div'); d.className = 'phempty'; d.innerHTML = '<span>' + nm.trim().charAt(0).toUpperCase() + '</span><small>' + ct + '</small>'; t.replaceWith(d); } }, true);
+  document.addEventListener('error', function(e){ var t = e.target; if(t && t.tagName === 'IMG' && t.closest && t.closest('.pcard .ph')){ var card = t.closest('.pcard'); var nm = (card.querySelector('.pname') || {}).textContent || 'J'; var ct = (card.querySelector('.loc') || {}).textContent || 'Rental'; var d = document.createElement('div'); d.className = 'phempty'; var sp = document.createElement('span'); sp.textContent = nm.trim().charAt(0).toUpperCase(); var sm = document.createElement('small'); sm.textContent = ct; d.appendChild(sp); d.appendChild(sm); t.replaceWith(d); } }, true);
   /* Statistik jujur — hanya angka yang benar-benar ada datanya di server:
      jumlah produk, jumlah kategori, dan unit tersedia saat ini. */
   const cats = new Set(ITEMS.map(i => i.category).filter(Boolean));
@@ -444,7 +444,7 @@ function renderInfo() {
   const loc = [];
   if (SITE.address) loc.push(escHtml(SITE.address));
   if (SITE.openingHours) loc.push(escHtml(SITE.openingHours));
-  if (SITE.mapsUrl) loc.push('<a href="' + escHtml(SITE.mapsUrl) + '" target="_blank" rel="noopener">Lihat lokasi di Google Maps</a>');
+  var _mu = String(SITE.mapsUrl || '').trim(); if (/^(https?:\/\/)/i.test(_mu)) loc.push('<a href="' + escHtml(_mu) + '" target="_blank" rel="noopener">Lihat lokasi di Google Maps</a>');
   if (loc.length) cols.push('<div><b style="font-size:13px">Lokasi &amp; Jam</b><p>' + loc.join('<br>') + '</p></div>');
   if (cols.length) { $('#infoCols').innerHTML = cols.join(''); $('#infoBox').style.display = ''; }
 }
